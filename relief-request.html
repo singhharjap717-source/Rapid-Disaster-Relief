@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Submit an emergency relief request in Punjab for food, water, medical aid, or evacuation assistance.">
+    <title>Request Relief | ReliefSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand"><span class="brand-mark">RS</span><span>Relief<span class="brand-accent">Sync</span></span></a>
+
+            <button type="button" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+
+            <nav class="site-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resource.html" class="nav-link">Resources</a></li>
+                    <li><a href="affected-area.html" class="nav-link">Affected Areas</a></li>
+                    <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="relief-request.html" class="nav-link nav-cta active" aria-current="page">Request Relief</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="page-header narrow">
+            <h1>Request Emergency Relief</h1>
+            <p>Submit your Punjab location and needed supplies. In immediate danger, call 112 / 108 first.</p>
+        </div>
+
+        <section class="form-card" aria-labelledby="form-heading">
+            <form id="relief-request-form" novalidate>
+                <fieldset>
+                    <legend id="form-heading">1. Urgency Level</legend>
+                    <div class="triage-selector" role="radiogroup" aria-label="Urgency level selection">
+                        <div class="triage-option triage-level-urgent">
+                            <input type="radio" id="triage-p1" name="triage_level" value="critical" required>
+                            <label for="triage-p1" class="triage-card-label">
+                                <span class="triage-title">Priority 1 &bull; Critical</span>
+                                <span class="triage-sub">Immediate threat or medical need (&lt; 60 mins)</span>
+                            </label>
+                        </div>
+
+                        <div class="triage-option">
+                            <input type="radio" id="triage-p2" name="triage_level" value="urgent" checked>
+                            <label for="triage-p2" class="triage-card-label">
+                                <span class="triage-title">Priority 2 &bull; Urgent</span>
+                                <span class="triage-sub">Water, food, or shelter today (2–6 hrs)</span>
+                            </label>
+                        </div>
+
+                        <div class="triage-option">
+                            <input type="radio" id="triage-p3" name="triage_level" value="moderate">
+                            <label for="triage-p3" class="triage-card-label">
+                                <span class="triage-title">Priority 3 &bull; Standard</span>
+                                <span class="triage-sub">Supply replenishment (12–24 hrs)</span>
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>2. Contact &amp; Location (Punjab)</legend>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="req-name" class="form-label">Full Name <span class="required-star">*</span></label>
+                            <input type="text" id="req-name" name="name" class="form-control" placeholder="Harpreet Singh" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-phone" class="form-label">Phone Number <span class="required-star">*</span></label>
+                            <input type="tel" id="req-phone" name="phone" class="form-control" placeholder="+91 98140 23456" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="req-email" class="form-label">Email Address <span class="required-star">*</span></label>
+                            <input type="email" id="req-email" name="email" class="form-control" placeholder="harpreet@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-sector" class="form-label">Punjab Sector / District <span class="required-star">*</span></label>
+                            <select id="req-sector" name="sector" class="form-control" required>
+                                <option value="">-- Select Punjab Sector --</option>
+                                <option value="sutlej-basin">Sector 1: Sutlej Basin (Ludhiana &amp; Ferozepur)</option>
+                                <option value="shivalik-foothills">Sector 2: Shivalik Foothills (Pathankot &amp; Rupnagar)</option>
+                                <option value="malwa-plains">Sector 3: Malwa Plains (Patiala &amp; Bathinda)</option>
+                                <option value="doaba-kandi">Sector 4: Doaba &amp; Kandi Belt (Hoshiarpur &amp; Jalandhar)</option>
+                                <option value="other-punjab">Other Punjab District (Amritsar, Mohali, Sangrur, etc.)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="req-address" class="form-label">Address / Village / GPS Coordinates <span class="required-star">*</span></label>
+                            <input type="text" id="req-address" name="address" class="form-control" placeholder="House 42, Model Town, Ludhiana, Punjab" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-people" class="form-label">People in Household <span class="required-star">*</span></label>
+                            <input type="number" id="req-people" name="people_count" min="1" max="50" class="form-control" value="2" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>3. Supplies Needed</legend>
+                    <div class="form-group">
+                        <div class="check-grid">
+                            <label class="check-label"><input type="checkbox" name="needs[]" value="water" checked> Clean Drinking Water</label>
+                            <label class="check-label"><input type="checkbox" name="needs[]" value="food" checked> Emergency Food</label>
+                            <label class="check-label"><input type="checkbox" name="needs[]" value="medical"> Medicine / First Aid</label>
+                            <label class="check-label"><input type="checkbox" name="needs[]" value="shelter"> Blankets &amp; Hygiene Kits</label>
+                            <label class="check-label"><input type="checkbox" name="needs[]" value="evac"> Evacuation Assistance</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="req-notes" class="form-label">Notes (Medical Needs or Road Access)</label>
+                        <textarea id="req-notes" name="notes" class="form-control" placeholder="Mention medical conditions, blocked roads, or special assistance needed..."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label class="check-label">
+                        <input type="checkbox" id="consent-check" name="consent" required>
+                        <span>I confirm this information is accurate and consent to sharing it with Punjab emergency responders.</span>
+                    </label>
+                </div>
+
+                <p id="form-error-msg" class="form-error" role="alert" style="display: none;"></p>
+
+                <button type="submit" class="btn btn-danger">Submit Relief Request</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <h3 id="modal-title">Relief Request Logged</h3>
+            <div id="modal-id" class="modal-id-box">RS-REQ-000000</div>
+            <p id="modal-message" class="modal-text">Your request has been routed to the Punjab State Disaster Dispatch Center.</p>
+            <button type="button" id="modal-close-btn" class="btn btn-primary" style="width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 ReliefSync Punjab &middot; Immediate danger: Dial 112 / 108</p>
+            <div class="footer-links">
+                <a href="tel:1070">Punjab Helpline: 1070</a>
+                <a href="mailto:dispatch@reliefsync.org">dispatch@reliefsync.org</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

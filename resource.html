@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find verified water points, food distribution hubs, medical field clinics, safe shelters, and power stations across Punjab.">
+    <title>Resources | ReliefSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand"><span class="brand-mark">RS</span><span>Relief<span class="brand-accent">Sync</span></span></a>
+
+            <button type="button" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+
+            <nav class="site-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resource.html" class="nav-link active" aria-current="page">Resources</a></li>
+                    <li><a href="affected-area.html" class="nav-link">Affected Areas</a></li>
+                    <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="relief-request.html" class="nav-link nav-cta">Request Relief</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="page-header">
+            <h1>Emergency Relief Resources</h1>
+            <p>Verified stations across Punjab for clean water, emergency rations, medical care, shelters, and backup power.</p>
+        </div>
+
+        <section class="toolbar" aria-label="Filter resources">
+            <input type="search" id="search-filter-input" class="search-field" placeholder="Search resources or Punjab city..." aria-label="Search resources">
+
+            <div class="filter-pills" role="group" aria-label="Filter resources by category">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="water" aria-pressed="false">Water</button>
+                <button type="button" class="filter-btn" data-filter="medical" aria-pressed="false">Medical</button>
+                <button type="button" class="filter-btn" data-filter="shelter" aria-pressed="false">Shelters</button>
+                <button type="button" class="filter-btn" data-filter="food" aria-pressed="false">Food</button>
+                <button type="button" class="filter-btn" data-filter="comms" aria-pressed="false">Comms</button>
+                <button type="button" class="filter-btn" data-filter="transport" aria-pressed="false">Transport</button>
+            </div>
+        </section>
+
+        <section class="section" aria-label="Resource stations">
+            <div class="grid-3">
+                <article class="card" data-category="water">
+                    <span class="tag tag-success">High Stock</span>
+                    <h3>Sutlej Water Supply Hub</h3>
+                    <p>Purified bulk water, purification tablets, and 20L jerrycans.</p>
+                    <ul class="meta-list">
+                        <li><strong>Location:</strong> Gill Road Water Works, Ludhiana, Punjab</li>
+                        <li><strong>Hours:</strong> Open 24 Hours</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="call">Call Station &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="card" data-category="medical">
+                    <span class="tag tag-danger">24/7 Care</span>
+                    <h3>Amritsar Field Medical Camp</h3>
+                    <p>Emergency trauma care, wound treatment, and refrigerated insulin storage.</p>
+                    <ul class="meta-list">
+                        <li><strong>Location:</strong> Majitha Road Complex, Gate 3, Amritsar, Punjab</li>
+                        <li><strong>Hours:</strong> Open 24/7</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="contact">Contact Desk &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="card" data-category="shelter">
+                    <span class="tag tag-warning">160 Cots Open</span>
+                    <h3>Guru Nanak Stadium Shelter</h3>
+                    <p>Protected civic shelter with cots, blankets, showers, langar meals, wheelchair access, and pet area.</p>
+                    <ul class="meta-list">
+                        <li><strong>Location:</strong> Civil Lines, Ludhiana, Punjab</li>
+                        <li><strong>Capacity:</strong> 500 Cots (160 Open)</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="checkin">Check In &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="card" data-category="food">
+                    <span class="tag tag-success">Available</span>
+                    <h3>Punjab Grain &amp; Ration Hub</h3>
+                    <p>Non-perishable dry ration family packs with infant and allergen-free options.</p>
+                    <ul class="meta-list">
+                        <li><strong>Location:</strong> Grain Market Terminal 7, Khanna, Punjab</li>
+                        <li><strong>Hours:</strong> 06:00 – 22:00 Daily</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="pickup">Pickup Info &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="card" data-category="comms">
+                    <span class="tag tag-info">Online</span>
+                    <h3>Comms &amp; Charging Hub</h3>
+                    <p>Free satellite Wi-Fi, 64-port phone charging, and emergency radio relay.</p>
+                    <ul class="meta-list">
+                        <li><strong>Location:</strong> District Library Plaza, Model Town, Jalandhar, Punjab</li>
+                        <li><strong>Hours:</strong> 07:00 – 21:00</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="details">Station Details &rarr;</button>
+                    </div>
+                </article>
+
+                <article class="card" data-category="transport">
+                    <span class="tag tag-warning">Every 30 Mins</span>
+                    <h3>GT Road Evacuation Shuttle</h3>
+                    <p>Free accessible shuttle buses from flooded Sutlej lowlands to Guru Nanak Stadium Shelter.</p>
+                    <ul class="meta-list">
+                        <li><strong>Pickup:</strong> Ferozepur Chungi Assembly Point, Ludhiana</li>
+                        <li><strong>Destination:</strong> Guru Nanak Stadium Shelter, Ludhiana</li>
+                    </ul>
+                    <div class="card-actions">
+                        <button type="button" class="text-link resource-action" data-action="route">Route Info &rarr;</button>
+                    </div>
+                </article>
+            </div>
+
+            <div id="filter-empty-state" class="empty-state" style="display: none;">
+                No matching Punjab resources found. Call <strong>1070</strong> or <a href="relief-request.html" class="text-link">submit a relief request</a>.
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Resource action dialog -->
+    <div id="resource-modal" class="modal-backdrop" role="dialog" aria-modal="true"
+        aria-labelledby="resource-modal-title" aria-describedby="resource-modal-message" hidden>
+        <div class="modal-content">
+            <h3 id="resource-modal-title">Resource information</h3>
+            <p id="resource-modal-message" class="modal-text"></p>
+            <div id="resource-modal-actions" class="resource-modal-actions"></div>
+            <button type="button" id="resource-modal-close" class="btn btn-primary" style="width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 ReliefSync Punjab &middot; Immediate danger: Dial 112 / 108</p>
+            <div class="footer-links">
+                <a href="tel:1070">Punjab Helpline: 1070</a>
+                <a href="mailto:dispatch@reliefsync.org">dispatch@reliefsync.org</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a disaster relief volunteer across all Indian states and districts for medical aid, ration distribution, shelter support, and rescue logistics.">
+    <title>Volunteer | ReliefSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand"><span class="brand-mark">RS</span><span>Relief<span class="brand-accent">Sync</span></span></a>
+
+            <button type="button" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+
+            <nav class="site-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resource.html" class="nav-link">Resources</a></li>
+                    <li><a href="affected-area.html" class="nav-link">Affected Areas</a></li>
+                    <li><a href="volunteer.html" class="nav-link active" aria-current="page">Volunteer</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="relief-request.html" class="nav-link nav-cta">Request Relief</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="page-header">
+            <h1>Become a Volunteer</h1>
+            <p>Join verified community response teams supporting relief camps, medical aid, and ration distribution across all Indian states and districts.</p>
+        </div>
+
+        <section class="section" aria-labelledby="roles-heading">
+            <div class="section-head">
+                <h2 id="roles-heading">Priority Volunteer Teams</h2>
+            </div>
+
+            <div class="grid-3">
+                <article class="card">
+                    <span class="tag tag-danger">Urgent Need</span>
+                    <h3>Medical &amp; First Aid</h3>
+                    <p>Doctors, nurses, pharmacists, and first-aid responders for mobile medical camps across affected districts.</p>
+                    <ul class="meta-list">
+                        <li><strong>Shift:</strong> 8-hour field rotation</li>
+                        <li><strong>Hub:</strong> Regional Field Medical Camps</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <span class="tag tag-warning">High Demand</span>
+                    <h3>Ration &amp; Shelter Support</h3>
+                    <p>Pack dry rations, manage drinking water tankers, and assist families checking into district relief shelters.</p>
+                    <ul class="meta-list">
+                        <li><strong>Shift:</strong> Morning or evening shifts</li>
+                        <li><strong>Hub:</strong> State &amp; District Relief Camps</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <span class="tag tag-info">Active</span>
+                    <h3>Logistics &amp; Field Comms</h3>
+                    <p>Coordinate transport shuttles, charging hubs, and multilingual helpline support at district control rooms.</p>
+                    <ul class="meta-list">
+                        <li><strong>Shift:</strong> Flexible / On-call</li>
+                        <li><strong>Hub:</strong> District Emergency Centers</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="volunteer-form-heading">
+            <form id="volunteer-form" novalidate>
+                <fieldset>
+                    <legend id="volunteer-form-heading">National Volunteer Registration</legend>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="vol-name" class="form-label">Full Name <span class="required-star">*</span></label>
+                            <input type="text" id="vol-name" name="name" class="form-control" placeholder="Hitesh" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vol-phone" class="form-label">Phone Number <span class="required-star">*</span></label>
+                            <input type="tel" id="vol-phone" name="phone" class="form-control" placeholder="+91 98150 45678" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vol-email" class="form-label">Email Address <span class="required-star">*</span></label>
+                        <input type="email" id="vol-email" name="email" class="form-control" placeholder="hitesh@example.com" required>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="vol-state" class="form-label">State / Union Territory <span class="required-star">*</span></label>
+                            <select id="vol-state" name="state" class="form-control" required>
+                                <option value="">-- Select State / UT --</option>
+                                <optgroup label="States">
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Chhattisgarh">Chhattisgarh</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                    <option value="Jharkhand">Jharkhand</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Manipur">Manipur</option>
+                                    <option value="Meghalaya">Meghalaya</option>
+                                    <option value="Mizoram">Mizoram</option>
+                                    <option value="Nagaland">Nagaland</option>
+                                    <option value="Odisha">Odisha</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Sikkim">Sikkim</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Tripura">Tripura</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="Uttarakhand">Uttarakhand</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                </optgroup>
+                                <optgroup label="Union Territories">
+                                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                                    <option value="Delhi">Delhi (NCT)</option>
+                                    <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                    <option value="Ladakh">Ladakh</option>
+                                    <option value="Lakshadweep">Lakshadweep</option>
+                                    <option value="Puducherry">Puducherry</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vol-district" class="form-label">District <span class="required-star">*</span></label>
+                            <select id="vol-district" name="district" class="form-control" disabled required>
+                                <option value="">-- Select State / UT First --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="vol-role" class="form-label">Preferred Role <span class="required-star">*</span></label>
+                            <select id="vol-role" name="role" class="form-control" required>
+                                <option value="">-- Select Role --</option>
+                                <option value="Medical & First Aid">Medical &amp; First Aid</option>
+                                <option value="Ration & Water Distribution">Ration &amp; Water Distribution</option>
+                                <option value="Shelter Management">Shelter Management</option>
+                                <option value="Transport & Evacuation">Transport &amp; Evacuation</option>
+                                <option value="Comms & Translation">Comms &amp; Translation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vol-availability" class="form-label">Availability <span class="required-star">*</span></label>
+                            <select id="vol-availability" name="availability" class="form-control" required>
+                                <option value="">-- Select Availability --</option>
+                                <option value="Immediate (Today)">Immediate (Today)</option>
+                                <option value="Weekdays">Weekdays</option>
+                                <option value="Weekends">Weekends</option>
+                                <option value="On-Call Emergency">On-Call Emergency</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vol-notes" class="form-label">Skills, Certifications, or Vehicle Access</label>
+                        <textarea id="vol-notes" name="notes" class="form-control" placeholder="Mention first-aid certification, languages spoken, or vehicle access..."></textarea>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label class="check-label">
+                        <input type="checkbox" id="vol-consent" name="consent" required>
+                        <span>I confirm I am 18+ and agree to follow national disaster response safety guidelines.</span>
+                    </label>
+                </div>
+
+                <p id="form-error-msg" class="form-error" role="alert" style="display: none;"></p>
+
+                <button type="submit" class="btn btn-primary">Register as Volunteer</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <h3 id="modal-title">Volunteer Registration Received</h3>
+            <div id="modal-id" class="modal-id-box">RS-VOL-000000</div>
+            <p id="modal-message" class="modal-text">Your registration has been sent to your State &amp; District Volunteer Coordinator.</p>
+            <button type="button" id="modal-close-btn" class="btn btn-primary" style="width: 100%;">Close</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 ReliefSync &middot; Immediate danger: Dial 112 / 108</p>
+            <div class="footer-links">
+                <a href="tel:1070">Disaster Helpline: 1070</a>
+                <a href="mailto:dispatch@reliefsync.org">dispatch@reliefsync.org</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

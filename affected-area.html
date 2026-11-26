@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monitor disaster-affected districts in Punjab, active hazard levels, evacuation orders, and designated shelters.">
+    <title>Affected Areas | ReliefSync</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand"><span class="brand-mark">RS</span><span>Relief<span class="brand-accent">Sync</span></span></a>
+
+            <button type="button" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+
+            <nav class="site-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="resource.html" class="nav-link">Resources</a></li>
+                    <li><a href="affected-area.html" class="nav-link active" aria-current="page">Affected Areas</a></li>
+                    <li><a href="volunteer.html" class="nav-link">Volunteer</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="relief-request.html" class="nav-link nav-cta">Request Relief</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <div class="page-header">
+            <h1>Disaster Affected Areas</h1>
+            <p>Current hazard zones, evacuation status, and designated shelter hubs across Punjab districts.</p>
+        </div>
+
+        <section class="toolbar" aria-label="Filter incident areas">
+            <input type="search" id="search-filter-input" class="search-field" placeholder="Search district, hazard, or shelter..." aria-label="Search incident zones">
+
+            <div class="filter-pills" role="group" aria-label="Filter areas by disaster type">
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="flood" aria-pressed="false">Flood</button>
+                <button type="button" class="filter-btn" data-filter="storm" aria-pressed="false">Storm</button>
+                <button type="button" class="filter-btn" data-filter="landslide" aria-pressed="false">Landslide</button>
+                <button type="button" class="filter-btn" data-filter="wildfire" aria-pressed="false">Smoke / Fire</button>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="table-summary-heading">
+            <div class="section-head">
+                <h2 id="table-summary-heading">Active Hazard Matrix</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table class="simple-table" aria-label="Disaster affected areas matrix">
+                    <thead>
+                        <tr>
+                            <th scope="col">Sector / District</th>
+                            <th scope="col">Hazard</th>
+                            <th scope="col">Alert</th>
+                            <th scope="col">Shelter Hub</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-category="flood">
+                            <td><strong>Sector 1: Sutlej Basin (Ludhiana &amp; Ferozepur)</strong></td>
+                            <td>River Flash Flooding</td>
+                            <td><span class="tag tag-danger">Level 4 Red</span></td>
+                            <td>Guru Nanak Stadium Shelter, Ludhiana</td>
+                            <td><strong>Mandatory Evacuation</strong></td>
+                        </tr>
+                        <tr data-category="landslide">
+                            <td><strong>Sector 2: Shivalik Foothills (Pathankot &amp; Rupnagar)</strong></td>
+                            <td>Landslides &amp; Road Blockage</td>
+                            <td><span class="tag tag-warning">Level 3 Amber</span></td>
+                            <td>Ranjit Sagar Relief Corridor, Pathankot</td>
+                            <td><strong>Shelter-in-Place</strong></td>
+                        </tr>
+                        <tr data-category="storm">
+                            <td><strong>Sector 3: Malwa Plains (Patiala &amp; Bathinda)</strong></td>
+                            <td>Severe Squall &amp; Hailstorm</td>
+                            <td><span class="tag tag-warning">Level 3 Amber</span></td>
+                            <td>Yadavindra Public Grounds, Patiala</td>
+                            <td><strong>Stay Indoors</strong></td>
+                        </tr>
+                        <tr data-category="wildfire">
+                            <td><strong>Sector 4: Doaba &amp; Kandi Belt (Hoshiarpur &amp; Jalandhar)</strong></td>
+                            <td>Forest &amp; Field Smoke (AQI 310)</td>
+                            <td><span class="tag tag-info">Level 2 Yellow</span></td>
+                            <td>Desh Bhagat Memorial Hall, Jalandhar</td>
+                            <td><strong>Clean Air Shelter</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="sector-cards-heading">
+            <div class="section-head">
+                <h2 id="sector-cards-heading">Sector Briefings</h2>
+            </div>
+
+            <div class="grid-2">
+                <article class="card" data-category="flood">
+                    <span class="tag tag-danger">Level 4 Red</span>
+                    <h3>Sector 1: Sutlej Basin (Ludhiana &amp; Ferozepur)</h3>
+                    <p>High water levels along Sutlej riverbanks in Ludhiana and Ferozepur lowlands. Rescue boats deployed; non-emergency vehicles prohibited.</p>
+                    <ul class="meta-list">
+                        <li><strong>Access:</strong> NH-44 Ludhiana–Jalandhar Bypass only</li>
+                        <li><strong>Shelter:</strong> Guru Nanak Stadium Shelter, Ludhiana</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="relief-request.html?sector=sutlej-basin" class="btn btn-danger btn-sm">Request Rescue</a>
+                        <a href="resource.html" class="text-link">Shelters &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="landslide">
+                    <span class="tag tag-warning">Level 3 Amber</span>
+                    <h3>Sector 2: Shivalik Foothills (Pathankot &amp; Rupnagar)</h3>
+                    <p>Debris blocked NH-154 near Pathankot and Anandpur Sahib hills. Crews clearing roads while helicopter and drone drops supply foothill villages.</p>
+                    <ul class="meta-list">
+                        <li><strong>Supply:</strong> Helicopter &amp; drone drops active</li>
+                        <li><strong>Comms:</strong> Satellite hub at Rupnagar Tehsil Office</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="relief-request.html?sector=shivalik-foothills" class="btn btn-primary btn-sm">Request Supply</a>
+                        <a href="resource.html" class="text-link">Resources &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="storm">
+                    <span class="tag tag-warning">Level 3 Amber</span>
+                    <h3>Sector 3: Malwa Plains (Patiala &amp; Bathinda)</h3>
+                    <p>Sustained 100 km/h squall winds and heavy rain causing local power outages across Patiala and Bathinda. Grid restoration teams deployed.</p>
+                    <ul class="meta-list">
+                        <li><strong>Advisory:</strong> Stay indoors away from power lines</li>
+                        <li><strong>Power:</strong> Rajindra Hospital backup grid active</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="resource.html" class="btn btn-outline btn-sm">Open Shelters</a>
+                        <a href="relief-request.html?sector=malwa-plains" class="text-link">Report Outage &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card" data-category="wildfire">
+                    <span class="tag tag-info">Level 2 Yellow</span>
+                    <h3>Sector 4: Doaba &amp; Kandi Belt (Hoshiarpur &amp; Jalandhar)</h3>
+                    <p>Brush fire 45% contained near Hoshiarpur Kandi forest road. Heavy smoke affecting nearby Jalandhar and Hoshiarpur neighborhoods.</p>
+                    <ul class="meta-list">
+                        <li><strong>Air Quality:</strong> AQI 310 (Hazardous)</li>
+                        <li><strong>Respirators:</strong> Free N95 masks at Jalandhar Civil Library</li>
+                    </ul>
+                    <div class="card-actions">
+                        <a href="resource.html" class="btn btn-outline btn-sm">Clean Air Hub</a>
+                        <a href="relief-request.html?sector=doaba-kandi" class="text-link">Request Aid &rarr;</a>
+                    </div>
+                </article>
+            </div>
+
+            <div id="filter-empty-state" class="empty-state" style="display: none;">
+                No matching Punjab sectors found. Call <strong>1070</strong> or <a href="relief-request.html" class="text-link">submit a relief request</a>.
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 ReliefSync Punjab &middot; Immediate danger: Dial 112 / 108</p>
+            <div class="footer-links">
+                <a href="tel:1070">Punjab Helpline: 1070</a>
+                <a href="mailto:dispatch@reliefsync.org">dispatch@reliefsync.org</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
