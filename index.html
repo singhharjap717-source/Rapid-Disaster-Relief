@@ -7,7 +7,758 @@
     <meta name="description"
         content="ReliefSync Punjab connects communities across Punjab with verified emergency shelters, clean water, medical aid, and relief coordination.">
     <title>ReliefSync | Disaster Relief & Emergency Support</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ReliefSync - Clean & Simplified Stylesheet */
+        :root {
+            --bg: #eaf4f8;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --primary: #0f4c5c;
+            --primary-hover: #0a3642;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --warning: #d97706;
+            --success: #059669;
+            --info: #0284c7;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            left: 1rem;
+            top: 1rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            z-index: 1000;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.875rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .brand-accent {
+            color: var(--primary);
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        .nav-cta {
+            background: var(--danger);
+            color: #fff !important;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: var(--danger-hover);
+            text-decoration: none;
+        }
+
+        .nav-cta.active {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.25rem;
+        }
+
+        /* Page Intro & Headers */
+        .page-intro,
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-intro h1,
+        .page-header h1 {
+            font-size: 2rem;
+            line-height: 1.25;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-intro p,
+        .page-header p {
+            color: var(--muted);
+            max-width: 65ch;
+        }
+
+        .page-header.narrow {
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+        }
+
+        .btn-sm {
+            padding: 0.35rem 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .text-link {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Sections & Grids */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .section-head h2 {
+            font-size: 1.35rem;
+        }
+
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        /* Stats & Cards */
+        .stat-box,
+        .card,
+        .notice-box,
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.925rem;
+        }
+
+        .meta-list {
+            list-style: none;
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        .meta-list li+li {
+            margin-top: 0.25rem;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            padding-top: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .tag-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .tag-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .tag-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .tag-info {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        /* Toolbar & Filters */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-field {
+            flex: 1 1 240px;
+            padding: 0.55rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: var(--surface);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            color: var(--muted);
+            margin-top: 1rem;
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .simple-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        .simple-table th,
+        .simple-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .simple-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .simple-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .faq-item summary {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            margin-top: 0.6rem;
+            color: var(--muted);
+            font-size: 0.925rem;
+        }
+
+        /* Forms */
+        .form-card {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        fieldset {
+            border: none;
+            margin-bottom: 1.5rem;
+        }
+
+        legend {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .required-star {
+            color: var(--danger);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: var(--surface);
+        }
+
+        .form-control:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .triage-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .triage-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .triage-card-label {
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.85rem;
+            cursor: pointer;
+            background: var(--surface);
+        }
+
+        .triage-option input:checked+.triage-card-label {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .triage-level-urgent input:checked+.triage-card-label {
+            border-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .triage-title {
+            display: block;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .triage-sub {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .check-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .check-label input {
+            margin-top: 0.25rem;
+        }
+
+        .form-error {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-id-box {
+            background: #f1f5f9;
+            font-family: monospace;
+            font-weight: 700;
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin: 0.75rem 0;
+        }
+
+        .modal-text {
+            color: var(--muted);
+            font-size: 0.925rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 720px) {
+            .mobile-nav-toggle {
+                display: block;
+            }
+
+            .site-nav {
+                display: none;
+                width: 100%;
+                padding-top: 0.75rem;
+            }
+
+            .site-nav.open {
+                display: block;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 0.4rem 0;
+            }
+
+            .nav-cta {
+                text-align: center;
+            }
+        }
+
+
+        /* Resource action controls */
+        .resource-action {
+            appearance: none;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--primary);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .resource-action:hover {
+            color: var(--primary-hover);
+        }
+
+        .resource-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .resource-modal-actions a {
+            display: inline-block;
+            padding: 0.55rem 0.9rem;
+            border-radius: 6px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .resource-modal-actions a:hover {
+            background: var(--primary-hover);
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -78,7 +829,8 @@
                 <article class="card">
                     <span class="tag tag-success">Available</span>
                     <h3>Water &amp; Food Kits</h3>
-                    <p>Clean drinking water and non-perishable emergency meal packs distributed free at 24 stations across Punjab.</p>
+                    <p>Clean drinking water and non-perishable emergency meal packs distributed free at 24 stations
+                        across Punjab.</p>
                     <div class="card-actions">
                         <a href="resource.html" class="text-link">View Hubs &rarr;</a>
                     </div>
@@ -147,7 +899,436 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        // ReliefSync - Simplified Interactive Script
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Mobile Navigation Toggle
+            const navToggle = document.querySelector(".mobile-nav-toggle");
+            const siteNav = document.querySelector(".site-nav");
+
+            if (navToggle && siteNav) {
+                navToggle.addEventListener("click", () => {
+                    const isOpen = siteNav.classList.toggle("open");
+                    navToggle.setAttribute("aria-expanded", String(isOpen));
+                });
+
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && siteNav.classList.contains("open")) {
+                        siteNav.classList.remove("open");
+                        navToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+
+            // 2. Search & Category Filtering (Resources & Affected Areas)
+            const searchInput = document.getElementById("search-filter-input");
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const filterableItems = document.querySelectorAll("[data-category]");
+            const emptyState = document.getElementById("filter-empty-state");
+
+            if (filterableItems.length > 0 && (searchInput || filterButtons.length > 0)) {
+                let activeCategory = "all";
+
+                const applyFilters = () => {
+                    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+                    let visibleCount = 0;
+
+                    filterableItems.forEach((item) => {
+                        const category = item.getAttribute("data-category") || "";
+                        const text = item.textContent.toLowerCase();
+                        const matchesCategory = activeCategory === "all" || category === activeCategory;
+                        const matchesSearch = !query || text.includes(query);
+                        const show = matchesCategory && matchesSearch;
+
+                        item.style.display = show ? "" : "none";
+                        if (show) visibleCount++;
+                    });
+
+                    if (emptyState) {
+                        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+                    }
+                };
+
+                filterButtons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        filterButtons.forEach((b) => {
+                            b.classList.remove("active");
+                            b.setAttribute("aria-pressed", "false");
+                        });
+                        btn.classList.add("active");
+                        btn.setAttribute("aria-pressed", "true");
+                        activeCategory = btn.getAttribute("data-filter") || "all";
+                        applyFilters();
+                    });
+                });
+
+                if (searchInput) {
+                    searchInput.addEventListener("input", applyFilters);
+                }
+            }
+
+            // 3. Pre-select Sector from URL Query Parameter (if provided)
+            const sectorSelect = document.getElementById("req-sector");
+            if (sectorSelect) {
+                const params = new URLSearchParams(window.location.search);
+                const requestedSector = params.get("sector");
+                if (requestedSector && sectorSelect.querySelector(`option[value="${requestedSector}"]`)) {
+                    sectorSelect.value = requestedSector;
+                }
+            }
+
+            // 3b. Indian States & Districts Cascading Selector (Volunteer Page)
+            const INDIA_DISTRICTS = {
+                "Andhra Pradesh": ["Alluri Sitharama Raju", "Anakapalli", "Anantapur", "Annamayya", "Bapatla", "Chittoor", "Dr. B.R. Ambedkar Konaseema", "East Godavari", "Eluru", "Guntur", "Kakinada", "Krishna", "Kurnool", "Nandyal", "NTR", "Palnadu", "Parvathipuram Manyam", "Prakasam", "Sri Potti Sriramulu Nellore", "Sri Sathya Sai", "Srikakulam", "Tirupati", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR Kadapa"],
+                "Arunachal Pradesh": ["Anjaw", "Changlang", "Dibang Valley", "East Kameng", "East Siang", "Kamle", "Kra Daadi", "Kurung Kumey", "Lepa Rada", "Lohit", "Longding", "Lower Dibang Valley", "Lower Siang", "Lower Subansiri", "Namsai", "Pakke Kessang", "Papum Pare", "Shi Yomi", "Siang", "Tawang", "Tirap", "Upper Siang", "Upper Subansiri", "West Kameng", "West Siang"],
+                "Assam": ["Bajali", "Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup", "Kamrup Metropolitan", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tamulpur", "Tinsukia", "Udalguri", "West Karbi Anglong"],
+                "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
+                "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada", "Dhamtari", "Durg", "Gariaband", "Gaurela-Pendra-Marwahi", "Janjgir-Champa", "Jashpur", "Kabirdham", "Kanker", "Khairagarh-Chhuikhadan-Gandai", "Kondagaon", "Korba", "Korea", "Mahasamund", "Manendragarh-Chirmiri-Bharatpur", "Mohla-Manpur-Ambagarh Chowki", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sakti", "Sarangarh-Bilaigarh", "Sukma", "Surajpur", "Surguja"],
+                "Goa": ["North Goa", "South Goa"],
+                "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha", "Bharuch", "Bhavnagar", "Botad", "Chhota Udaipur", "Dahod", "Dang", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda", "Kutch", "Mahisagar", "Mehsana", "Morbi", "Narmada", "Navsari", "Panchmahal", "Patan", "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Tapi", "Vadodara", "Valsad"],
+                "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
+                "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul and Spiti", "Mandi", "Shimla", "Sirmaur", "Solan", "Una"],
+                "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribagh", "Jamtara", "Khunti", "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahibganj", "Seraikela Kharsawan", "Simdega", "West Singhbhum"],
+                "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayanagara", "Vijayapura", "Yadgir"],
+                "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+                "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Maihar", "Mandla", "Mandsaur", "Mauganj", "Morena", "Narmadapuram", "Narsinghpur", "Neemuch", "Niwari", "Pandhurna", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
+                "Maharashtra": ["Ahilyanagar", "Akola", "Amravati", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Chhatrapati Sambhajinagar", "Dharashiv", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+                "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
+                "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "Eastern West Khasi Hills", "North Garo Hills", "Ri Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
+                "Mizoram": ["Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Saitual", "Serchhip"],
+                "Nagaland": ["Chumoukedima", "Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Niuland", "Noklak", "Peren", "Phek", "Shamator", "Tseminyu", "Tuensang", "Wokha", "Zunheboto"],
+                "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"],
+                "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Malerkotla", "Mansa", "Moga", "Pathankot", "Patiala", "Rupnagar", "Sangrur", "SAS Nagar (Mohali)", "Shaheed Bhagat Singh Nagar", "Sri Muktsar Sahib", "Tarn Taran"],
+                "Rajasthan": ["Ajmer", "Alwar", "Anupgarh", "Balotra", "Banswara", "Baran", "Barmer", "Beawar", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Deeg", "Dholpur", "Didwana-Kuchaman", "Dudu", "Dungarpur", "Gangapur City", "Hanumangarh", "Jaipur", "Jaipur Rural", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Jodhpur Rural", "Karauli", "Kekri", "Khairthal-Tijara", "Kota", "Kotputli-Behror", "Nagaur", "Neem Ka Thana", "Pali", "Phalodi", "Pratapgarh", "Rajsamand", "Salumbar", "Sanchore", "Sawai Madhopur", "Shahpura", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
+                "Sikkim": ["Gangtok", "Gyalshing", "Mangan", "Namchi", "Pakyong", "Soreng"],
+                "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupattur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
+                "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hanumakonda", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupalpally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Kumuram Bheem Asifabad", "Mahabubabad", "Mahabubnagar", "Mancherial", "Medak", "Medchal-Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Sircilla", "Rangareddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal", "Yadadri Bhuvanagiri"],
+                "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
+                "Uttar Pradesh": ["Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya", "Ayodhya", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kushinagar", "Lakhimpur Kheri", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj", "Raebareli", "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
+                "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
+                "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Bardhaman", "Paschim Medinipur", "Purba Bardhaman", "Purba Medinipur", "Purulia", "South 24 Parganas", "Uttar Dinajpur"],
+                "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman"],
+                "Chandigarh": ["Chandigarh"],
+                "Dadra and Nagar Haveli and Daman and Diu": ["Dadra and Nagar Haveli", "Daman", "Diu"],
+                "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
+                "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
+                "Ladakh": ["Kargil", "Leh"],
+                "Lakshadweep": ["Lakshadweep"],
+                "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"]
+            };
+
+            const stateSelect = document.getElementById("vol-state");
+            const districtSelect = document.getElementById("vol-district");
+
+            const resetDistrictSelect = () => {
+                if (!districtSelect) return;
+                districtSelect.replaceChildren();
+                const defaultOpt = document.createElement("option");
+                defaultOpt.value = "";
+                defaultOpt.textContent = "-- Select State / UT First --";
+                districtSelect.appendChild(defaultOpt);
+                districtSelect.disabled = true;
+            };
+
+            if (stateSelect && districtSelect) {
+                stateSelect.addEventListener("change", () => {
+                    const selectedState = stateSelect.value;
+                    const districts = INDIA_DISTRICTS[selectedState];
+                    districtSelect.replaceChildren();
+
+                    if (!districts) {
+                        resetDistrictSelect();
+                        return;
+                    }
+
+                    const promptOpt = document.createElement("option");
+                    promptOpt.value = "";
+                    promptOpt.textContent = "-- Select District --";
+                    districtSelect.appendChild(promptOpt);
+
+                    districts.forEach((district) => {
+                        const option = document.createElement("option");
+                        option.value = district;
+                        option.textContent = district;
+                        districtSelect.appendChild(option);
+                    });
+
+                    districtSelect.disabled = false;
+                });
+            }
+
+            // 3c. Input Character Restrictions (Alphabets-only & Numbers-only)
+            const INPUT_FILTERS = {
+                alpha: {
+                    keyPattern: /^[A-Za-z ]$/,
+                    stripPattern: /[^A-Za-z ]/g
+                },
+                numeric: {
+                    keyPattern: /^[0-9]$/,
+                    stripPattern: /[^0-9]/g
+                }
+            };
+
+            const sanitizeInputValue = (input, stripPattern) => {
+                const original = input.value;
+                const cleaned = original.replace(stripPattern, "");
+                if (cleaned === original) return;
+
+                const cursorPos = input.type !== "number" ? input.selectionStart : null;
+                const removedBeforeCursor = cursorPos !== null
+                    ? original.slice(0, cursorPos).replace(stripPattern, "").length
+                    : null;
+
+                input.value = cleaned;
+
+                if (removedBeforeCursor !== null && document.activeElement === input) {
+                    try {
+                        input.setSelectionRange(removedBeforeCursor, removedBeforeCursor);
+                    } catch (_) {
+                        // Ignore inputs that do not support selection ranges
+                    }
+                }
+            };
+
+            document.querySelectorAll("[data-input-filter]").forEach((input) => {
+                const mode = input.getAttribute("data-input-filter");
+                const rule = INPUT_FILTERS[mode];
+                if (!rule) return;
+
+                input.addEventListener("keydown", (event) => {
+                    if (event.ctrlKey || event.metaKey || event.altKey) return;
+                    if (event.key.length === 1 && !rule.keyPattern.test(event.key)) {
+                        event.preventDefault();
+                    }
+                });
+
+                input.addEventListener("paste", (event) => {
+                    const pasted = event.clipboardData?.getData("text");
+                    if (typeof pasted !== "string") return;
+
+                    const cleanedPaste = pasted.replace(rule.stripPattern, "");
+                    if (cleanedPaste === pasted) return;
+
+                    event.preventDefault();
+                    if (input.type === "number") {
+                        if (cleanedPaste) {
+                            input.value = cleanedPaste;
+                        }
+                    } else {
+                        const start = input.selectionStart ?? input.value.length;
+                        const end = input.selectionEnd ?? input.value.length;
+                        const nextValue = input.value.slice(0, start) + cleanedPaste + input.value.slice(end);
+                        input.value = nextValue.replace(rule.stripPattern, "");
+                        const nextCursor = start + cleanedPaste.length;
+                        try {
+                            input.setSelectionRange(nextCursor, nextCursor);
+                        } catch (_) {
+                            // Ignore selection errors
+                        }
+                    }
+                });
+
+                input.addEventListener("input", () => {
+                    sanitizeInputValue(input, rule.stripPattern);
+                });
+
+                if (mode === "alpha") {
+                    input.addEventListener("blur", () => {
+                        input.value = input.value.trim();
+                    });
+                }
+            });
+
+            // 4. Relief Request & Volunteer Form Submission + Confirmation Modal
+            const requestForm = document.getElementById("relief-request-form");
+            const volunteerForm = document.getElementById("volunteer-form");
+            const activeForm = requestForm || volunteerForm;
+            const modal = document.getElementById("feedback-modal");
+            const modalId = document.getElementById("modal-id");
+            const modalMessage = document.getElementById("modal-message");
+            const modalCloseBtn = document.getElementById("modal-close-btn");
+            const formError = document.getElementById("form-error-msg");
+
+            if (activeForm && modal) {
+                let lastFocusedElement = null;
+
+                activeForm.addEventListener("submit", (event) => {
+                    event.preventDefault();
+
+                    activeForm.querySelectorAll("[data-input-filter]").forEach((field) => {
+                        const mode = field.getAttribute("data-input-filter");
+                        const rule = INPUT_FILTERS[mode];
+                        if (!rule) return;
+                        sanitizeInputValue(field, rule.stripPattern);
+                        if (mode === "alpha") {
+                            field.value = field.value.trim();
+                        }
+                    });
+
+                    if (formError) {
+                        formError.style.display = "none";
+                        formError.textContent = "";
+                    }
+
+                    if (!activeForm.checkValidity()) {
+                        if (formError) {
+                            formError.textContent = "Please complete all required fields before submitting.";
+                            formError.style.display = "block";
+                        }
+                        activeForm.reportValidity();
+                        return;
+                    }
+
+                    if (requestForm) {
+                        const selectedNeeds = requestForm.querySelectorAll('input[name="needs[]"]:checked');
+                        if (selectedNeeds.length === 0) {
+                            if (formError) {
+                                formError.textContent = "Please select at least one needed supply or assistance type.";
+                                formError.style.display = "block";
+                            }
+                            return;
+                        }
+                    }
+
+                    const randomCode = Math.floor(100000 + Math.random() * 900000);
+                    const prefix = requestForm ? "RS-REQ" : "RS-VOL";
+                    if (modalId) {
+                        modalId.textContent = `${prefix}-${randomCode}`;
+                    }
+
+                    if (modalMessage) {
+                        if (requestForm && sectorSelect && sectorSelect.selectedIndex > 0) {
+                            const sectorLabel = sectorSelect.options[sectorSelect.selectedIndex].text;
+                            modalMessage.textContent = `Your request for ${sectorLabel} has been routed to the Disaster Dispatch Center.`;
+                        } else if (volunteerForm) {
+                            const stateLabel = stateSelect && stateSelect.value ? stateSelect.value : "India";
+                            const districtLabel = districtSelect && districtSelect.value ? districtSelect.value : "";
+                            const locationLabel = districtLabel ? `${districtLabel}, ${stateLabel}` : stateLabel;
+                            modalMessage.textContent = `Your registration for ${locationLabel} has been sent to the District Volunteer Coordinator.`;
+                        }
+                    }
+
+                    lastFocusedElement = document.activeElement;
+                    modal.classList.add("open");
+                    activeForm.reset();
+                    if (volunteerForm) {
+                        resetDistrictSelect();
+                    }
+                    if (modalCloseBtn) {
+                        modalCloseBtn.focus();
+                    }
+                });
+
+                const closeModal = () => {
+                    modal.classList.remove("open");
+                    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+                        lastFocusedElement.focus();
+                    }
+                };
+
+                if (modalCloseBtn) {
+                    modalCloseBtn.addEventListener("click", closeModal);
+                }
+
+                modal.addEventListener("click", (event) => {
+                    if (event.target === modal) closeModal();
+                });
+
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && modal.classList.contains("open")) {
+                        closeModal();
+                    }
+                });
+            }
+            // 5. Resource card actions: show details before opening an external app or page.
+            const resourceModal = document.getElementById("resource-modal");
+            const resourceModalTitle = document.getElementById("resource-modal-title");
+            const resourceModalMessage = document.getElementById("resource-modal-message");
+            const resourceModalActions = document.getElementById("resource-modal-actions");
+            const resourceModalClose = document.getElementById("resource-modal-close");
+
+            if (resourceModal && resourceModalTitle && resourceModalMessage && resourceModalActions && resourceModalClose) {
+                let resourceLastFocus = null;
+
+                const closeResourceModal = () => {
+                    resourceModal.classList.remove("open");
+                    resourceModal.hidden = true;
+                    resourceModalActions.replaceChildren();
+                    if (resourceLastFocus && typeof resourceLastFocus.focus === "function") {
+                        resourceLastFocus.focus();
+                    }
+                };
+
+                document.querySelectorAll(".resource-action").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        const card = button.closest(".card");
+                        if (!card) return;
+
+                        const action = button.dataset.action;
+                        const title = card.querySelector("h3")?.textContent.trim() || "Resource";
+                        const description = card.querySelector("p")?.textContent.trim() || "";
+                        const details = Array.from(card.querySelectorAll(".meta-list li"))
+                            .map((item) => item.textContent.trim())
+                            .join(" ");
+
+                        resourceLastFocus = button;
+                        resourceModalTitle.textContent = title;
+                        let message = `${description} ${details}`.trim();
+                        let actionLink = null;
+
+                        if (action === "call") {
+                            resourceModalTitle.textContent = `Contact ${title}`;
+                            message = "To contact the Punjab helpline, use the number below. On a computer, your device may ask which calling app to use.";
+                            actionLink = { text: "Call Punjab Helpline: 1070", href: "tel:1070" };
+                        } else if (action === "contact") {
+                            resourceModalTitle.textContent = `Contact Desk — ${title}`;
+                            message = "Send an email to the ReliefSync contact desk. Your email application will open.";
+                            actionLink = { text: "Email dispatch@reliefsync.org", href: "mailto:dispatch@reliefsync.org" };
+                        } else if (action === "checkin") {
+                            resourceModalTitle.textContent = `Check-in — ${title}`;
+                            message = "Continue to the relief request page to submit your location and assistance needs. This demo page does not perform a real shelter check-in.";
+                            actionLink = { text: "Open Relief Request", href: "relief-request.html" };
+                        } else if (action === "pickup") {
+                            resourceModalTitle.textContent = `Pickup information — ${title}`;
+                            message = `${description} ${details} For current availability, contact the Punjab helpline.`;
+                            actionLink = { text: "Call Punjab Helpline: 1070", href: "tel:1070" };
+                        } else if (action === "details") {
+                            resourceModalTitle.textContent = `Station details — ${title}`;
+                            message = `${description} ${details} For verified updates, contact the Punjab helpline.`;
+                            actionLink = { text: "Call Punjab Helpline: 1070", href: "tel:1070" };
+                        } else if (action === "route") {
+                            resourceModalTitle.textContent = `Route information — ${title}`;
+                            message = `${description} ${details} For current route conditions, contact the Punjab helpline.`;
+                            actionLink = { text: "Call Punjab Helpline: 1070", href: "tel:1070" };
+                        }
+
+                        resourceModalMessage.textContent = message;
+                        if (actionLink) {
+                            const link = document.createElement("a");
+                            link.href = actionLink.href;
+                            link.textContent = actionLink.text;
+                            resourceModalActions.appendChild(link);
+                        }
+
+                        resourceModal.hidden = false;
+                        resourceModal.classList.add("open");
+                        resourceModalClose.focus();
+                    });
+                });
+
+                resourceModalClose.addEventListener("click", closeResourceModal);
+                resourceModal.addEventListener("click", (event) => {
+                    if (event.target === resourceModal) closeResourceModal();
+                });
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && resourceModal.classList.contains("open")) {
+                        closeResourceModal();
+                    }
+                });
+            }
+
+        });
+    </script>
 </body>
 
 </html>
